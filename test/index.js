@@ -19,6 +19,11 @@ function config(options) {
 		output: {
 			path: inDir('dist'),
 		},
+		optimization: {
+			minimizeOptions: {
+				html: false, // handled by `HtmlWebpackPlugin`
+			},
+		},
 		plugins: [
 			new HtmlWebpackPlugin({
 				minify: {
@@ -46,7 +51,7 @@ describe('html-webpack-banner-plugin', function () {
 		}), function (err) {
 			var htmlFile = inDir('dist/index.html');
 			var html = fs.readFileSync(htmlFile, 'utf-8');
-			var regExp = new RegExp('^<\!--' + banner + '-->');
+			var regExp = new RegExp('^<!doctype html><\!--' + banner + '-->');
 			assert(regExp.test(html));
 			assert(!err);
 			done();
@@ -61,7 +66,7 @@ describe('html-webpack-banner-plugin', function () {
 		}), function (err) {
 			var htmlFile = inDir('dist/index.html');
 			var html = fs.readFileSync(htmlFile, 'utf-8');
-			var regExp = new RegExp('^' + banner);
+			var regExp = new RegExp('^<!doctype html>' + banner);
 			assert(regExp.test(html));
 			assert(!err);
 			done();
