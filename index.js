@@ -1,6 +1,4 @@
-'use strict';
-
-const HtmlWebpackPlugin = require('html-webpack-plugin');
+import HtmlWebpackPlugin from 'html-webpack-plugin';
 
 const REGEX_DOCTYPE = /^<!doctype[^>]*?>/i;
 
@@ -35,4 +33,4 @@ class HtmlWebpackBannerPlugin {
 	}
 }
 
-module.exports = HtmlWebpackBannerPlugin;
+export default HtmlWebpackBannerPlugin;

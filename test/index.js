@@ -1,17 +1,14 @@
-
-'use strict';
-
-var { describe, it, afterEach } = require('node:test');
-var path = require('path');
-var fs = require('fs');
-var rimraf = require('rimraf');
-var assert = require('assert');
-var webpack = require('webpack');
-var HtmlWebpackPlugin = require('html-webpack-plugin');
-var HtmlWebpackBannerPlugin = require('../');
+import { describe, it, afterEach } from 'node:test';
+import path from 'node:path';
+import { rimrafSync } from 'rimraf';
+import assert from 'node:assert';
+import webpack from 'webpack';
+import HtmlWebpackPlugin from 'html-webpack-plugin';
+import HtmlWebpackBannerPlugin from '../index.js';
+import { readFileSync } from 'node:fs';
 
 function inDir(pathname) {
-	return path.resolve(__dirname, pathname);
+	return path.resolve(import.meta.dirname, pathname);
 }
 
 function build(options) {
@@ -21,7 +18,7 @@ function build(options) {
 				reject(err);
 				return;
 			}
-			resolve(fs.readFileSync(inDir('dist/index.html'), 'utf-8'));
+			resolve(readFileSync(inDir('dist/index.html'), 'utf-8'));
 		});
 	});
 }
@@ -54,25 +51,25 @@ function config(options) {
 
 describe('html-webpack-banner-plugin', function () {
 	afterEach(function () {
-		rimraf.sync(inDir('dist'));
+		rimrafSync(inDir('dist'));
 	});
 
 	it('banner', async function () {
-		var banner = 'it works';
-		var html = await build({
+		const banner = 'it works';
+		const html = await build({
 			banner: banner,
 		});
-		var regExp = new RegExp('^<!doctype html><\!--' + banner + '-->');
+		const regExp = new RegExp('^<!doctype html><\!--' + banner + '-->');
 		assert(regExp.test(html));
 	});
 
 	it('raw: false', async function () {
-		var banner = '<!-- it works -->';
-		var html = await build({
+		const banner = '<!-- it works -->';
+		const html = await build({
 			banner: banner,
 			raw: true,
 		});
-		var regExp = new RegExp('^<!doctype html>' + banner);
+		const regExp = new RegExp('^<!doctype html>' + banner);
 		assert(regExp.test(html));
 	});
 });
